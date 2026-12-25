@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something little for you</title>
+<meta name="description" content="A little Christmas card.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#22382F">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<link rel="icon" href="assets/art/seal.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/art/touch-icon.png">
+<link rel="preload" href="assets/art/env-pocket.webp" as="image">
+<link rel="preload" href="assets/art/env-flap-out.webp" as="image">
+<link rel="preload" href="assets/fonts/covered-by-your-grace.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-scene="gift">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-night"><div class="hills hills-far"></div><div class="hills hills-near"></div></div>
+  <div class="bg-wrap bg-green"></div>
+  <div class="bg-wrap bg-red"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="sound" id="sound">
+  <button type="button" class="sound-btn" id="soundBtn" aria-expanded="false" aria-controls="soundTag" aria-label="Music and sounds">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 7c1-3 5-3 5 0 7 2 10 8 10 15 0 6 2 9 5 12-10 3-27 3-37 0 3-3 5-6 5-12C11 15 15 9 23 7Z" fill="#C6A66B" stroke="#2f2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 37c1 5 8 5 9 0" fill="#A83232" stroke="#2f2420" stroke-width="2.6" stroke-linecap="round"/><path d="M17 17c1-3 3-5 6-6" fill="none" stroke="#FBF3E2" stroke-width="2.6" stroke-linecap="round"/><path class="mute-line" d="M8 42 42 6" stroke="#2f2420" stroke-width="3.4" stroke-linecap="round"/></svg>
+  </button>
+  <div class="sound-tag" id="soundTag" hidden>
+    <label><input type="checkbox" id="musicOn"><span class="pencil-box"></span>soft piano</label>
+    <label><input type="checkbox" id="sfxOn"><span class="pencil-box"></span>little sounds</label>
+  </div>
+</div>
+<button type="button" class="to-snow hand" id="toSnow" hidden>back to the snow</button>
+
+<main>
+  <!-- ============ the envelope, the card, the letter ============ -->
+  <section class="scene is-on" id="gift" aria-label="A Christmas envelope">
+    <div class="env-stage" id="envStage">
+      <div class="env-wrap">
+        <div class="char peek-behind" data-char="peek" data-hide=".paw" aria-hidden="true"></div>
+        <div class="char figgy-behind" data-char="figgy" aria-hidden="true"></div>
+        <div class="env" id="env" role="button" tabindex="0" aria-label="A cream envelope with a red wax seal, addressed to Aracelery, Christmas 2026. Press to open it.">
+          <div class="env-shadow"></div>
+          <div class="env-back"></div>
+          <div class="env-slot"><img class="env-card" id="envCard" src="assets/art/card-front.webp" alt="" draggable="false"></div>
+          <div class="env-pocket"></div>
+          <div class="flap-shadow" id="flapShadow"></div>
+          <div class="seal seal-low" id="sealLow"></div>
+          <div class="flap" id="flap"></div>
+          <svg class="crack" id="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2 53 14 47 24 55 37 46 47 54 58 45 69 53 80 46 98 52"/></svg>
+        </div>
+        <div class="char peek-paws" data-char="peek" data-hide=".head" aria-hidden="true"></div>
+        <img class="env-holly" src="assets/art/holly.webp" alt="" draggable="false">
+      </div>
+      <div class="env-text">
+        <h1 class="hand">Something little for you this Christmas.</h1>
+        <p class="env-hint">Slide a finger across the seal, <button type="button" class="link" id="tapOpen">or tap here to open it</button></p>
+      </div>
+    </div>
+
+    <div class="card-stage" id="cardStage" hidden>
+      <div class="rig" id="rig">
+        <div class="card-inside" id="cardInside">
+          <article class="letter" id="letter" tabindex="-1" aria-label="Christmas letter">
+            <h2 class="letter-hello">Merry Christmas, Aracelery!</h2>
+            <svg class="flourish" viewBox="0 0 220 18" aria-hidden="true"><path d="M4 11C40 2 70 16 104 9s52-6 72 0c10 3 24 3 38-3" /></svg>
+            <p>It's funny how accidentally following the wrong Araceli years ago turned out to be one of the best little coincidences of my life. I genuinely believe people come into our lives for a reason, and I'm especially grateful you came into mine.</p>
+            <p>Somewhere along the way, talking to you became one of my favorite parts of the day. I admire so much about you, from your humor to your ambition and everything in between.</p>
+            <p>Getting to know you has been one of the highlights of my year, and I hope 2027 gives me even more reasons to be grateful that our paths crossed. ❤️</p>
+          </article>
+          <div class="letter-foot">
+            <div class="char foot-clem" data-char="clem-santa" role="img" aria-label="Clementine, a round orange cat in a Santa hat and pajama pants, holding a present"></div>
+            <button type="button" class="more hand" data-go="story">There's a little more…</button>
+          </div>
+        </div>
+        <div class="leaf" id="leaf" aria-hidden="true"></div>
+        <button type="button" class="card-cover" id="cardCover" aria-label="Open the Christmas card. On the front, a cat in Christmas pajama pants and a little robin hang lights on a snowy evening. It reads: Merry Christmas, Aracelery!">
+          <span class="cover-face cover-front"></span><span class="cover-face cover-back"></span><span class="cover-shade"></span>
+        </button>
+      </div>
+      <p class="card-hint hand" id="cardHint">tap the card to open it</p>
+    </div>
+  </section>
+
+  <!-- ============ the scrapbook ============ -->
+  <section class="scene" id="story" aria-label="Our unexpected story" hidden>
+    <div class="book" id="book">
+      <div class="leaf-page cover" data-page="0">
+        <div class="pg cover-cloth"><div class="label"><h2 class="hand" tabindex="-1">Funny how life works.</h2><img src="assets/art/sprig.webp" alt="" draggable="false"></div></div><div class="pg-back"></div>
+      </div>
+      <div class="leaf-page" data-page="1">
+        <div class="pg"><p class="chap">Chapter One</p><h3 class="hand">Once upon a time…</h3>
+          <figure class="pic tilt-l"><i class="tape"></i><img src="assets/art/story-notebook.webp" alt="An open school notebook with two paper planes gliding right past each other" draggable="false"></figure>
+          <p class="tale">We went to the same high school without ever knowing each other.</p></div><div class="pg-back"></div>
+      </div>
+      <div class="leaf-page" data-page="2">
+        <div class="pg"><p class="chap">Chapter Two</p><h3 class="hand">A few years ago…</h3>
+          <figure class="pic tilt-r"><i class="tape tape-g"></i><img src="assets/art/story-phone.webp" alt="A hand-drawn phone, a follow button already pressed, and a speech bubble that says oops" draggable="false"></figure>
+          <p class="tale">I accidentally followed the wrong Araceli on Instagram.</p>
+          <button type="button" class="char egg-cat" data-char="peek-smoke" data-egg="cat" aria-label="A small grey cat hiding at the edge of the page"></button></div><div class="pg-back"></div>
+      </div>
+      <div class="leaf-page" data-page="3">
+        <div class="pg"><p class="chap">Chapter Three</p><h3 class="hand">2026</h3>
+          <div class="chat"><img class="bubbles" src="assets/art/story-bubbles.webp" alt="Little conversation bubbles" draggable="false">
+            <button type="button" class="char chat-clem" data-char="clem-phone" data-egg="pants" aria-label="Clementine the cat, smiling at a phone in pajama pants"></button>
+            <span class="nice hand" aria-hidden="true">nice pants <svg viewBox="0 0 50 26"><path d="M47 4C34 2 18 6 7 19M6 9l0 11 11-1"/></svg></span>
+            <button type="button" class="egg-cup" data-egg="cup" aria-label="A tiny cup of coffee"><img src="assets/art/i-coffee.webp" alt="" draggable="false"></button></div>
+          <p class="tale">We finally started talking, and somehow it became an almost everyday thing.</p></div><div class="pg-back"></div>
+      </div>
+      <div class="leaf-page" data-page="lesson">
+        <div class="pg"><p class="chap">Also in 2026</p><h3 class="hand">Spanish class</h3>
+          <div class="class"><img class="board" src="assets/art/chalkboard.webp" alt="A chalkboard that reads: Lección 1, Feliz Navidad, ¿cómo se dice…?" draggable="false">
+            <button type="button" class="char pupil" data-char="figgy" data-egg="profe" aria-label="Figgy the robin, a very serious student"></button><img class="pupil-books" src="assets/art/books.webp" alt="" draggable="false">
+            <button type="button" class="char teacher" data-char="clem-teach" data-egg="profe" aria-label="Clementine in glasses, teaching"></button></div>
+          <p class="tale">You became my Spanish teacher. I'm not your best student, <span lang="es">pero le echo ganas.</span></p></div><div class="pg-back"></div>
+      </div>
+      <div class="leaf-page" data-page="4">
+        <div class="pg"><p class="chap">Chapter Four</p><h3 class="hand">2027</h3>
+          <div class="cal" id="cal" role="img" aria-label="A calendar turning from 2026 to 2027"><img src="assets/art/cal-2027.webp" alt="" draggable="false"><img class="cal-top" id="calTop" src="assets/art/cal-2026.webp" alt="" draggable="false"><img class="cal-rings" src="assets/art/cal-rings.webp" alt="" draggable="false"><div class="char cal-figgy" data-char="figgy-flap" id="calFiggy" aria-hidden="true"></div></div>
+          <p class="tale big hand">To be continued…</p></div><div class="pg-back"></div>
+      </div>
+    </div>
+    <div class="book-nav"><button type="button" class="link light" id="pgPrev">back a page</button><button type="button" class="tag-btn hand" id="pgNext">Open the scrapbook</button></div>
+  </section>
+
+  <!-- ============ the 2027 list ============ -->
+  <section class="scene" id="list" aria-label="Our 2027 bucket list" hidden>
+    <div class="notebook">
+      <div class="holes" aria-hidden="true"></div>
+      <header><h2 class="hand" tabindex="-1">Things we should do in 2027</h2><p class="hand sub">A few things I think would make for a pretty good year.</p></header>
+      <ul class="todo" id="todo"></ul>
+      <div class="own"><div class="own-head"><h3 class="hand">Anything missing?</h3><button type="button" class="egg-tamale" data-egg="tamale" aria-label="A small Christmas tamale, tied with a red ribbon"><img class="c" src="assets/art/tamale.webp" alt="" draggable="false"><img class="o" src="assets/art/tamale-open.webp" alt="" draggable="false"></button></div><ul class="mine" data-mine></ul>
+        <form class="add" data-add><input type="text" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="Add your own idea" placeholder="write one of your own…"><button type="submit" class="hand">add it</button></form></div>
+      <div class="list-foot"><button type="button" class="egg-fig" data-egg="figure" aria-label="A tiny boxed collectible of Clementine"><img src="assets/art/i-figure.webp" alt="" draggable="false"></button><button type="button" class="egg-bag" data-egg="tarjay" aria-label="A red shopping bag that says Tarjay"><img src="assets/art/tarjay.webp" alt="" draggable="false"></button><button type="button" class="tag-btn hand" data-go="reply">Your turn</button></div>
+      <div class="char hop-figgy" id="hopFiggy" data-char="figgy" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ her letter back ============ -->
+  <section class="scene" id="reply" aria-label="Your turn" hidden>
+    <div class="step" id="stepWrite">
+      <div class="nap"><button type="button" class="char nap-clem" data-char="clem-sleep" data-egg="nap" aria-label="Clementine, fast asleep"></button><div class="char nap-figgy" data-char="figgy-sleep" aria-hidden="true"></div></div>
+      <div class="sheet">
+        <h2 class="hand" tabindex="-1">Your turn, Aracelery.</h2>
+        <p class="lead">I've shared a few things I'd love to do in 2027. Now it's your turn. What should we add to the list?</p>
+        <h3 class="hand">Circle any you like</h3><div class="circles" id="circles"></div>
+        <h3 class="hand">Your own ideas</h3><ul class="mine" data-mine></ul>
+        <form class="add" data-add><input type="text" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="Add your own idea" placeholder="something you'd love to do…"><button type="submit" class="hand">add it</button></form>
+        <div class="note-head"><h3 class="hand"><label for="note">A little note back</label></h3><button type="button" class="egg-squish" data-egg="squish" aria-label="A small squishy toy. Press to squish it."><img src="assets/art/squishy.webp" alt="" draggable="false"></button></div>
+        <textarea id="note" rows="4" maxlength="3000" placeholder="Whatever's on your mind…"></textarea>
+        <p class="saved"><span id="savedMsg">Only kept on this device while you write.</span> <button type="button" class="link" id="clearDraft">start over</button></p>
+        <button type="button" class="seal-btn hand" id="toPreview"><img src="assets/art/seal.webp" alt="" draggable="false"><span>Seal your little letter</span></button>
+      </div>
+      <button type="button" class="link light skip" data-go="closing">skip this and see the ending</button>
+    </div>
+    <div class="step" id="stepPreview" hidden>
+      <div class="sheet preview"><h2 class="hand" tabindex="-1" id="pvTitle"></h2><div id="pvBody"></div></div>
+      <div class="row-btns"><button type="button" class="tag-btn hand" id="doSeal">Seal it</button><button type="button" class="link light" id="keepEditing">keep editing</button></div>
+    </div>
+    <div class="step sealing" id="stepSeal" hidden aria-live="polite">
+      <div class="folder" id="folder" aria-hidden="true"></div>
+      <div class="env env-small" id="env2" aria-hidden="true"><div class="env-shadow"></div><div class="env-back"></div><div class="env-slot"><div class="slip" id="slip"></div></div><div class="env-pocket reply"></div><div class="flap" id="flap2"></div><div class="seal" id="seal2"></div></div>
+    </div>
+    <div class="step" id="stepShare" hidden>
+      <div class="carriers"><div class="char carry-clem" id="carryClem" data-char="clem-letter" role="img" aria-label="Clementine carrying your sealed letter"></div><div class="char carry-figgy" id="carryFiggy" data-char="figgy-fly" aria-hidden="true"></div></div>
+      <div class="sheet share">
+        <h2 class="hand" tabindex="-1">Signed and sealed.</h2>
+        <p id="shareHow">It stays right here until you send it. Paste it to me on Instagram whenever you like.</p>
+        <button type="button" class="tag-btn hand" id="shareBtn">Send your letter</button>
+        <button type="button" class="tag-btn hand alt" id="copyBtn">Copy your letter</button>
+        <p class="status hand" id="shareStatus" role="status"></p>
+        <div id="manual" hidden><label for="manualText">Press and hold to copy it yourself:</label><textarea id="manualText" rows="6" readonly></textarea></div>
+        <button type="button" class="link" id="editAgain">change something</button>
+      </div>
+      <button type="button" class="tag-btn hand onward" data-go="closing">One last thing</button>
+    </div>
+  </section>
+
+  <!-- ============ the quiet ending ============ -->
+  <section class="scene" id="closing" aria-label="A quiet snowy evening" hidden>
+    <div class="end-words"><h2 class="hand" tabindex="-1">Here's to fewer coincidences and more memories in 2027.</h2><p class="hand">Merry Christmas, Aracelery.</p></div>
+    <div class="end-stage">
+      <button type="button" class="end-cottage" id="endCottage" aria-label="A snowy cottage with cat ears on its roof"><img src="assets/art/cottage.webp" alt="" draggable="false"><i class="glow w1"></i><i class="glow w2"></i></button>
+      <button type="button" class="end-tree" id="endTree" aria-label="A Christmas tree. Press to switch its lights."><img src="assets/art/tree.webp" alt="" draggable="false"></button>
+      <button type="button" class="end-teddy" data-egg="teddy" aria-label="A patched-up teddy bear under the tree"><img src="assets/art/teddy.webp" alt="" draggable="false"></button>
+      <button type="button" class="char end-clem" data-char="clem-back" data-egg="purr" aria-label="Clementine, watching the snow"></button>
+      <button type="button" class="char end-figgy" data-char="figgy-scarf" data-egg="chirp" aria-label="Figgy the robin, sitting close by"></button>
+    </div>
+    <nav class="tags" aria-label="Look again"><button type="button" data-go="letter">the letter</button><button type="button" data-go="story">our story</button><button type="button" data-go="list">the list</button><button type="button" data-go="reply">your reply</button></nav>
+  </section>
+</main>
+
+<div class="char cheer" id="cheer" data-char="clem-dance" aria-hidden="true"></div>
+<div class="say hand" id="say" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<noscript><div class="nojs"><h1>Merry Christmas, Aracelery!</h1><p>This little card needs JavaScript to open. Turning it on will let you break the seal.</p></div></noscript>
+</body>
+</html>

@@ -1,0 +1,5 @@
+// Serves docs/ under /dear-aracelery/ exactly like GitHub Pages does.
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'../../docs'), T={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.txt':'text/plain'};
+export const serve=(port=0)=>new Promise(r=>{ const s=http.createServer((q,a)=>{ const u=decodeURIComponent(q.url.split('?')[0]); if(!u.startsWith('/dear-aracelery/')){ a.writeHead(404); return a.end(); } let f=path.join(root,u.slice(16)); if(u.endsWith('/')) f=path.join(f,'index.html'); fs.readFile(f,(e,b)=>{ if(e){ a.writeHead(404); return a.end('404'); } a.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'}); a.end(b); }); }).listen(port,'127.0.0.1',()=>r({url:`http://127.0.0.1:${s.address().port}/dear-aracelery/`,close:()=>s.close()})); });
+if(process.argv[2]==='run') serve(4173).then(s=>console.log(s.url));

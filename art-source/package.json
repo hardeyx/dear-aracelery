@@ -1,0 +1,3 @@
+{ "name": "art-source", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs", "cast": "node build-cast.mjs" },
+  "devDependencies": { "playwright": "^1.66.0", "sharp": "^0.34.0" } }
