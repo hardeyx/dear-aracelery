@@ -1,6 +1,6 @@
 // Every sound here is synthesised on the spot; the piano piece is an original little waltz.
 import { store, clamp } from './util.js';
-let ctx,out,sfxBus,musBus,verb,noise; const pref=Object.assign({music:false,sfx:true},store.get('letter.sound'));
+let ctx,out,sfxBus,musBus,verb,noise; const pref=Object.assign({music:true,sfx:true},store.get('letter.audio'));
 const AC=window.AudioContext||window.webkitAudioContext; export const prefs=pref;
 function boot(){ if(ctx||!AC) return; try{ ctx=new AC(); }catch{ return; }
   out=ctx.createDynamicsCompressor(); out.threshold.value=-14; out.connect(ctx.destination); sfxBus=ctx.createGain(); sfxBus.gain.value=pref.sfx?.8:0; sfxBus.connect(out); musBus=ctx.createGain(); musBus.gain.value=0; musBus.connect(out);
@@ -17,7 +17,7 @@ const S={
   card:t=>{ puff(t,.5,700,1900,.6,.16); puff(t+.42,.12,1100,500,.8,.2); }, page:t=>{ puff(t,.34,1100,3400,.55,.17); puff(t+.3,.1,1500,700,.8,.13); },
   pencil:t=>{ for(let i=0;i<5;i++) puff(t+i*.05,.055,2800+i*260,3400,2.2,.17); }, rubout:t=>{ for(let i=0;i<4;i++) puff(t+i*.08,.08,900,1300,1.2,.12); }, fold:t=>{ puff(t,.26,800,2100,.6,.16); puff(t+.24,.06,2400,1200,.8,.25); },
   stamp:t=>{ tone(t,120,.16,.5,{to:52}); puff(t,.08,500,200,.8,.4,'lowpass'); puff(t+.09,.22,700,300,.7,.08); }, bells:t=>{ [[1568,0],[1976,.13],[2349,.27],[3136,.43]].forEach(([f,d])=>{ tone(t+d,f,1.1,.05); tone(t+d,f*2.76,.5,.016); }); },
-  chirp:t=>{ tone(t,2300,.08,.09,{to:3300}); tone(t+.11,2700,.07,.08,{to:3700}); tone(t+.22,2500,.12,.07,{to:3000}); }, mew:t=>{ tone(t,520,.16,.1,{to:820,type:'triangle'}); tone(t+.14,820,.26,.09,{to:470,type:'triangle'}); }, purr:t=>{ for(let i=0;i<26;i++) puff(t+i*.043,.036,150,95,1.4,.32,'lowpass'); }, sip:t=>puff(t,.35,1800,3600,3,.08), squish:t=>{ puff(t,.16,420,180,2.4,.3,'lowpass'); tone(t,210,.14,.12,{to:120}); tone(t+.16,150,.16,.09,{to:310}); }, pop:t=>tone(t,430,.1,.12,{to:760})
+  chirp:t=>{ tone(t,2300,.08,.09,{to:3300}); tone(t+.11,2700,.07,.08,{to:3700}); tone(t+.22,2500,.12,.07,{to:3000}); }, mew:t=>{ tone(t,520,.16,.1,{to:820,type:'triangle'}); tone(t+.14,820,.26,.09,{to:470,type:'triangle'}); }, purr:t=>{ for(let i=0;i<26;i++) puff(t+i*.043,.036,150,95,1.4,.32,'lowpass'); }, sip:t=>puff(t,.35,1800,3600,3,.08), crunch:t=>{ [0,.07,.13,.24,.3].forEach((d,i)=>{ puff(t+d,.045,2600-i*260,900,.7,.4-i*.05); puff(t+d,.02,5200,3000,.6,.16,'highpass'); }); }, squish:t=>{ puff(t,.16,420,180,2.4,.3,'lowpass'); tone(t,210,.14,.12,{to:120}); tone(t+.16,150,.16,.09,{to:310}); }, pop:t=>tone(t,430,.1,.12,{to:760})
 };
 let lastRub=0; export const sfx=n=>{ if(!ready()) return; const t=ctx.currentTime; if(n==='rub'){ if(t-lastRub<.055) return; lastRub=t; } S[n]?.(t+.005); };
 /* ---- the waltz ---- */
@@ -29,6 +29,6 @@ function key(f,t,len,v){ const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t
 function schedule(){ while(next<ctx.currentTime+1.2){ const b=bar%16, rep=Math.floor(bar/16)%2, h=()=>Math.random()*.018, c=L[b]; key(hz(c[0]),next+h(),1.7,.15); key(hz(c[1]),next+BEAT+h(),.7,.065); key(hz(c[2]),next+BEAT+h(),.7,.06); if(b%2){ key(hz(c[1]),next+BEAT*2+h(),.5,.045); key(hz(c[2]),next+BEAT*2+h(),.5,.04); } M.forEach((m,i)=>{ if(MB[i]!==b) return; key(hz(m[0]),next+m[1]*BEAT+h(),m[2]*BEAT,.15); if(rep&&m[2]>1.5) key(hz(m[0])*2,next+(m[1]+.5)*BEAT+h(),.6,.035); }); next+=BEAT*3; bar++; } }
 const fade=(v,s)=>{ const g=musBus.gain,t=ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(v,t+s); };
 function startMusic(){ if(!ctx||timer) return; next=ctx.currentTime+.25; bar=0; schedule(); timer=setInterval(schedule,300); fade(.5,2.5); }
-export function setMusic(on){ pref.music=on; store.set('letter.sound',pref); boot(); if(!ctx) return; if(on){ ctx.resume().catch(()=>{}); clearInterval(stopT); if(timer) fade(.5,1.5); else startMusic(); } else { fade(0,1.1); clearTimeout(stopT); stopT=setTimeout(()=>{ clearInterval(timer); timer=0; },1200); } } let stopT=0;
-export function setSfx(on){ pref.sfx=on; store.set('letter.sound',pref); if(ctx) sfxBus.gain.setTargetAtTime(on?.8:0,ctx.currentTime,.05); }
+export function setMusic(on){ pref.music=on; store.set('letter.audio',pref); boot(); if(!ctx) return; if(on){ ctx.resume().catch(()=>{}); clearInterval(stopT); if(timer) fade(.5,1.5); else startMusic(); } else { fade(0,1.1); clearTimeout(stopT); stopT=setTimeout(()=>{ clearInterval(timer); timer=0; },1200); } } let stopT=0;
+export function setSfx(on){ pref.sfx=on; store.set('letter.audio',pref); if(ctx) sfxBus.gain.setTargetAtTime(on?.8:0,ctx.currentTime,.05); }
 export const audioState=()=>({state:ctx?.state,music:!!timer,gain:musBus?.gain.value});
